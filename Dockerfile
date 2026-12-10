@@ -20,9 +20,6 @@ WORKDIR /app
 
 COPY --from=build /app/app.jar /app/app.jar
 
-ENV JAVA_HOME=/opt/java/openjdk
-ENV PATH="${JAVA_HOME}/bin:${PATH}"
-
 EXPOSE 3000
 
-ENTRYPOINT ["java", "-Xmx256m", "-XX:+UseSerialGC", "-jar", "/app/app.jar"]
+CMD ["java", "-Xmx256m", "-XX:+UseSerialGC", "-jar", "/app/app.jar"]
